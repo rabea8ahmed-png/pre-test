@@ -1,0 +1,89 @@
+<html>
+<head>
+<title>b.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+b.py</font>
+</center></td></tr></table>
+<pre><span class="s0"># Step 1: The Burger Builder</span>
+<span class="s2">def </span><span class="s1">add_ingredient</span><span class="s3">(</span><span class="s1">ingredient</span><span class="s3">):</span>
+    <span class="s0"># Adds an ingredient to the virtual burger.</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Adding &quot; </span><span class="s3">+ </span><span class="s1">ingredient </span><span class="s3">+ </span><span class="s4">&quot; to your burger!&quot;</span><span class="s3">)</span>
+
+<span class="s0"># Example dream burger</span>
+<span class="s1">add_ingredient</span><span class="s3">(</span><span class="s4">&quot;cheese&quot;</span><span class="s3">)</span>
+<span class="s1">add_ingredient</span><span class="s3">(</span><span class="s4">&quot;lettuce&quot;</span><span class="s3">)</span>
+<span class="s1">add_ingredient</span><span class="s3">(</span><span class="s4">&quot;bacon&quot;</span><span class="s3">)</span>
+<span class="s1">add_ingredient</span><span class="s3">(</span><span class="s4">&quot;onions&quot;</span><span class="s3">)</span>
+<span class="s1">add_ingredient</span><span class="s3">(</span><span class="s4">&quot;pickles&quot;</span><span class="s3">)</span>
+
+<span class="s0"># Step 2: The Combo Meal Calculator</span>
+<span class="s1">TAX_RATE </span><span class="s3">= </span><span class="s5">0.085</span>
+<span class="s1">BURGER_PRICE </span><span class="s3">= </span><span class="s5">4.99</span>
+<span class="s1">FRIES_PRICE </span><span class="s3">= </span><span class="s5">2.49</span>
+<span class="s1">DRINK_PRICE </span><span class="s3">= </span><span class="s5">1.29</span>
+
+<span class="s2">def </span><span class="s1">calculate_combo_price</span><span class="s3">(</span><span class="s1">has_burger</span><span class="s3">, </span><span class="s1">has_fries</span><span class="s3">, </span><span class="s1">has_drink</span><span class="s3">):</span>
+    <span class="s0"># Calculates the total cost of a combo meal.</span>
+    <span class="s1">subtotal </span><span class="s3">= </span><span class="s5">0</span>
+    <span class="s2">if </span><span class="s1">has_burger</span><span class="s3">:</span>
+        <span class="s1">subtotal </span><span class="s3">+= </span><span class="s1">BURGER_PRICE</span>
+    <span class="s2">if </span><span class="s1">has_fries</span><span class="s3">:</span>
+        <span class="s1">subtotal </span><span class="s3">+= </span><span class="s1">FRIES_PRICE</span>
+    <span class="s2">if </span><span class="s1">has_drink</span><span class="s3">:</span>
+        <span class="s1">subtotal </span><span class="s3">+= </span><span class="s1">DRINK_PRICE</span>
+
+    <span class="s1">tax </span><span class="s3">= </span><span class="s1">TAX_RATE </span><span class="s3">* </span><span class="s1">subtotal</span>
+    <span class="s1">total_cost </span><span class="s3">= </span><span class="s1">subtotal </span><span class="s3">+ </span><span class="s1">tax</span>
+    <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Total combo price: $&quot; </span><span class="s3">+ </span><span class="s1">str</span><span class="s3">(</span><span class="s1">round</span><span class="s3">(</span><span class="s1">total_cost</span><span class="s3">, </span><span class="s5">2</span><span class="s3">)))</span>
+    <span class="s2">return </span><span class="s1">total_cost</span>
+
+<span class="s0"># Example usage</span>
+<span class="s1">calculate_combo_price</span><span class="s3">(</span><span class="s2">True</span><span class="s3">, </span><span class="s2">True</span><span class="s3">, </span><span class="s2">False</span><span class="s3">)</span>
+
+<span class="s0"># Step 3: Drive-Thru Decision</span>
+<span class="s2">def </span><span class="s1">order_decision</span><span class="s3">():</span>
+    <span class="s0"># Asks the user if they want to supersize their combo.</span>
+    <span class="s1">supersize </span><span class="s3">= </span><span class="s1">input</span><span class="s3">(</span><span class="s4">&quot;Would you like to supersize your combo? (yes/no): &quot;</span><span class="s3">)</span>
+    <span class="s2">if </span><span class="s1">supersize</span><span class="s3">.</span><span class="s1">lower</span><span class="s3">() == </span><span class="s4">&quot;yes&quot;</span><span class="s3">:</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Great choice! Go big or go home!&quot;</span><span class="s3">)</span>
+        <span class="s2">return True</span>
+    <span class="s2">else</span><span class="s3">:</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Remember, life is short—go for the large fries!&quot;</span><span class="s3">)</span>
+        <span class="s2">return False</span>
+
+<span class="s0"># Example usage</span>
+<span class="s1">order_decision</span><span class="s3">()</span>
+
+<span class="s0"># Step 4: Recursion - Ordering food</span>
+<span class="s2">def </span><span class="s1">order_food</span><span class="s3">(</span><span class="s1">menu</span><span class="s3">):</span>
+    <span class="s2">if not </span><span class="s1">menu</span><span class="s3">:</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Your order is complete. Enjoy your meal!&quot;</span><span class="s3">)</span>
+        <span class="s2">return</span>
+    <span class="s2">else</span><span class="s3">:</span>
+        <span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Would you like to order a &quot; </span><span class="s3">+ </span><span class="s1">menu</span><span class="s3">.</span><span class="s1">pop</span><span class="s3">(</span><span class="s5">0</span><span class="s3">) + </span><span class="s4">&quot;?&quot;</span><span class="s3">)</span>
+        <span class="s1">input</span><span class="s3">()</span>
+        <span class="s1">order_food</span><span class="s3">(</span><span class="s1">menu</span><span class="s3">)</span>
+
+<span class="s0"># List of menu items</span>
+<span class="s1">menu_items </span><span class="s3">= [</span><span class="s4">&quot;burger&quot;</span><span class="s3">, </span><span class="s4">&quot;fries&quot;</span><span class="s3">, </span><span class="s4">&quot;soda&quot;</span><span class="s3">]</span>
+<span class="s1">order_food</span><span class="s3">(</span><span class="s1">menu_items</span><span class="s3">)</span>
+
+
+
+
+</pre>
+</body>
+</html>
